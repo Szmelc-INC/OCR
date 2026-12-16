@@ -3,11 +3,9 @@
 
 name: Go
 
+# gh-nightly-ci: CI runs only by dispatch; a local daily timer starts it when the default branch moved.
 on:
-  push:
-    branches: [ "main" ]
-  pull_request:
-    branches: [ "main" ]
+  workflow_dispatch:
 
 jobs:
 
