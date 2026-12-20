@@ -1,7 +1,7 @@
 # Maintainer: SilverX <serainox@gmail.com>
-pkgname=ocr-git
+pkgname=ocr
 _repo=OCR
-pkgver=r0.0000000
+pkgver=0.1.0
 pkgrel=1
 pkgdesc="Screenshot area + OCR to clipboard, in Go (scrot + tesseract)"
 arch=('x86_64')
@@ -9,16 +9,17 @@ url="https://github.com/Szmelc-INC/OCR"
 license=('MIT')
 depends=('tesseract' 'scrot' 'xclip')
 makedepends=('git' 'go')
-provides=('ocr')
-conflicts=('ocr')
+conflicts=('ocr-git')
+replaces=('ocr-git')
 options=('!debug')
 source=("git+$url.git")
 sha256sums=('SKIP')
 
 pkgver() {
   cd "$_repo"
-  # ignore descriptive tags like "Linux-Hypr" — plain rev-count reads better
-  printf "r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
+  # The version is the last v* tag, plus .r<commits>.<hash> when there are commits after it.
+  git describe --long --tags --abbrev=7 --match 'v[0-9]*' |
+    sed -E 's/^v//; s/-([0-9]+)-g([0-9a-f]+)$/.r\1.\2/; s/\.r0\.[0-9a-f]+$//; s/-//g'
 }
 
 prepare() {
